@@ -7,6 +7,7 @@ import FormularioContainer from './componentes/FormularioContainer/FormularioCon
 import { Route, Routes } from 'react-router-dom'
 import ItemDescripcion from './componentes/Productos/ItemDescripcion/ItemDescripcion'
 import Cart from './componentes/Cart/Cart'
+import Gestion from './componentes/Gestion/Gestion'
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
 
           <Route path="/contacto" element={<EquipoContainer />} />
 
-          <Route path="/nuevo" element={<FormularioContainer />} />
+          <Route path="/gestion" element={<Gestion />} />
 
           <Route path="*" element={<h1>404 - Página no encontrada</h1>} />
 

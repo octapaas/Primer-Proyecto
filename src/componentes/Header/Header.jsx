@@ -32,8 +32,8 @@ function Header() {
                     <Link to="/carrito">
                         Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
                     </Link>
-                    <Link to="/nuevo">
-                        Nuevo Producto
+                    <Link to="/gestion">
+                        Gestión de Productos
                     </Link>
                 </nav>
             </div>
