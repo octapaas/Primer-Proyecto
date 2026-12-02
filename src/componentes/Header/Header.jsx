@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import styles from './Header.module.css';
 import { useCart } from '../../Context/CartContext';
+import { useAuth } from '../../Context/AuthContext';
 
 function Header() {
 
     const { getCartQuantity } = useCart();
 
     const totalItems = getCartQuantity();
+
+    const { user, logout } = useAuth();
 
     return (
         <header className={styles.header}>
@@ -32,9 +35,29 @@ function Header() {
                     <Link to="/carrito">
                         Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
                     </Link>
-                    <Link to="/gestion">
-                        Gestión de Productos
-                    </Link>
+                    {user ? (
+                        <>
+                            <Link to="/perfil">
+                                Mi Perfil ({user.email})
+                            </Link>
+
+                            <span>¡Hola, {user.email}!</span>
+
+                            {user.rol === "admin" && (
+                                <Link to="/gestion">
+                                    Gestionar productos
+                                </Link>
+                            )}
+
+                            <button onClick={logout}>
+                                Cerrar sesión
+                            </button>
+                        </>
+                    ) : (
+                        <Link to="/login">
+                            Iniciar sesión
+                        </Link>
+                    )}
                 </nav>
             </div>
         </header>

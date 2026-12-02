@@ -8,6 +8,11 @@ import { Route, Routes } from 'react-router-dom'
 import ItemDescripcion from './componentes/Productos/ItemDescripcion/ItemDescripcion'
 import Cart from './componentes/Cart/Cart'
 import Gestion from './componentes/Gestion/Gestion'
+import Login from './componentes/Login/Login'
+import AccesoDenegado from './componentes/Login/AccesoDenegado'
+import Registro from './componentes/Login/Registro'
+import Perfil from './componentes/Login/Perfil'
+import ProtectedRoute from './componentes/ProtectedRoute/ProtectedRoute'
 
 function App() {
   return (
@@ -20,13 +25,33 @@ function App() {
 
           <Route path="/contacto" element={<EquipoContainer />} />
 
-          <Route path="/gestion" element={<Gestion />} />
+          <Route
+            path="/gestion"
+            element={
+              <ProtectedRoute rolesPermitidos={["admin"]}>
+                <Gestion />
+              </ProtectedRoute>
+              } />
 
           <Route path="*" element={<h1>404 - Página no encontrada</h1>} />
 
           <Route path="/tienda/:id" element={<ItemDescripcion />} />
 
           <Route path="/carrito" element={<Cart />} />
+
+          <Route path="/login" element={<Login />} />
+
+          <Route path="/registro" element={<Registro />} />
+
+          <Route
+            path="/perfil"
+            element={
+              <ProtectedRoute>
+                <Perfil />
+              </ProtectedRoute>
+            } />
+
+          <Route path="/acceso-denegado" element={<AccesoDenegado />} />
         </Route>
       </Routes>
     </>
