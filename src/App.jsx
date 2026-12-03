@@ -13,6 +13,7 @@ import AccesoDenegado from './componentes/Login/AccesoDenegado'
 import Registro from './componentes/Login/Registro'
 import Perfil from './componentes/Login/Perfil'
 import ProtectedRoute from './componentes/ProtectedRoute/ProtectedRoute'
+import GestionCupones from './componentes/Gestion/GestionCupones'
 
 function App() {
   return (
@@ -31,7 +32,15 @@ function App() {
               <ProtectedRoute rolesPermitidos={["admin"]}>
                 <Gestion />
               </ProtectedRoute>
-              } />
+            } />
+
+          <Route
+            path="/admin/cupones"
+            element={
+              <ProtectedRoute rolesPermitidos={["admin"]}>
+                <GestionCupones />
+              </ProtectedRoute>
+            } />
 
           <Route path="*" element={<h1>404 - Página no encontrada</h1>} />
 

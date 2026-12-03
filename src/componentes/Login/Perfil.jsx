@@ -9,8 +9,9 @@ const Perfil = () => {
 
     const handleLogout = async () => {
         try {
-            await logout();
             navigate("/");
+            await logout();
+
         } catch (error) {
             console.error("Error al cerrar sesión:", error);
         }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { readProductos, crearProducto, actualizarProducto, eliminarProducto } from "../../services/productosServices";
 import ListadoProductos from "../ListadoProductos/ListadoProductos";
 import FormularioProducto from "../FormularioProducto/FormularioProducto";
+import { subirImagen } from "../../services/imagenesServices";
 import styles from "./Gestion.module.css";
 
 const estadoInicialForm = {
@@ -24,6 +25,8 @@ function Gestion() {
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
 
     const [productoAEditar, setProductoAEditar] = useState(null);
+
+    const [subiendoImagen, setSubiendoImagen] = useState(false);
 
     useEffect(() => {
         const cargarProductos = async () => {
@@ -172,6 +175,28 @@ function Gestion() {
         }
     };
 
+    const manejarCambioImagen = async (evento) => {
+        const archivo = evento.target.files[0];
+        if (!archivo) return;
+
+        setSubiendoImagen(true);
+
+        try {
+            const urlImagen = await subirImagen(archivo);
+
+            setDatosForm((prev) => ({
+                ...prev,
+                imagen: urlImagen
+            }));
+        } catch (error) {
+            console.error(error);
+            alert("Error al subir la imagen. Por favor, intentá nuevamente.");
+        } finally {
+            setSubiendoImagen(false);
+        }
+    };
+
+
     const modoEdicion = Boolean(productoAEditar);
 
     if (cargando) {
@@ -185,7 +210,7 @@ function Gestion() {
         <div className={styles.container}>
             <h2>Gestión de productos</h2>
             <h2>Agregar nuevo producto</h2>
-            <FormularioProducto datosForm={datosForm} manejarCambio={manejarCambio} manejarEnvio={manejarEnvio} modoEdicion={modoEdicion} onCancelar={cancelarEdicion} />
+            <FormularioProducto datosForm={datosForm} manejarCambio={manejarCambio} manejarEnvio={manejarEnvio} manejarCambioImagen={manejarCambioImagen} subiendoImagen={subiendoImagen} modoEdicion={modoEdicion} onCancelar={cancelarEdicion} />
             <h2>Lista de productos</h2>
             <ListadoProductos productos={productos} onEditar={manejarEditar} onEliminar={manejarEliminar} />
         </div>

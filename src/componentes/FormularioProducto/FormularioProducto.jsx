@@ -1,6 +1,6 @@
 import styles from './FormularioProducto.module.css';
 
-function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, modoEdicion = false, onCancelar}) {
+function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, subiendoImagen = false, modoEdicion = false, onCancelar }) {
     return (
         <form onSubmit={manejarEnvio} className={styles.formulario}>
 
@@ -62,15 +62,28 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
             </div>
 
             <div>
-                <label htmlFor="imagen">Imagen (URL):</label>
+                <label htmlFor="imagen">Imagen del producto:</label>
                 <input
                     id="imagen"
-                    type="url"
-                    name="imagen"
-                    value={datosForm.imagen}
-                    onChange={manejarCambio}
+                    type="file"
+                    accept="image/*"
+                    onChange={manejarCambioImagen}
+                    disabled={subiendoImagen}
                 />
+
+                {subiendoImagen && <p>Subiendo imagen, esperá un segundo...</p>}
+
+                {datosForm.imagen && (
+                    <div>
+                        <img
+                            src={datosForm.imagen}
+                            alt="Vista previa"
+                            style={{ width: "100px", marginTop: "8px" }}
+                        />
+                    </div>
+                )}
             </div>
+
 
             <div>
                 <label htmlFor="descripcion">Descripción:</label>
@@ -93,8 +106,10 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
                 />
             </div>
 
-            <button type="submit">
-                {modoEdicion ? "Actualizar producto" : "Guardar producto"}
+            <button type="submit" disabled={subiendoImagen}>
+                {subiendoImagen
+                    ? "Subiendo imagen..."
+                    : modoEdicion ? "Actualizar producto" : "Guardar producto"}
             </button>
 
             {modoEdicion && (

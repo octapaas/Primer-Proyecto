@@ -44,9 +44,14 @@ function Header() {
                             <span>¡Hola, {user.email}!</span>
 
                             {user.rol === "admin" && (
-                                <Link to="/gestion">
-                                    Gestionar productos
-                                </Link>
+                                <>
+                                    <Link to="/gestion">
+                                        Gestionar productos
+                                    </Link>
+                                    <Link to="/admin/cupones">
+                                        Gestionar cupones
+                                    </Link>
+                                </>
                             )}
 
                             <button onClick={logout}>

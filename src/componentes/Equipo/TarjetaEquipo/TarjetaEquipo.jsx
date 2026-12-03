@@ -1,15 +1,16 @@
 
 
-function TarjetaEquipo({ id, nombre, email, puesto, imagen }) {
+function TarjetaEquipo({ id, nombre, detalles, rol, logo, email }) {
 
     return (
         <div>
             <div>
-                <img src={imagen} alt={nombre} style={{ width: '100px', height: '100px', objectFit: 'cover' }}/>
+                <img src={logo} alt={nombre} style={{ width: '100px', height: '100px', objectFit: 'cover' }}/>
                 <h3>{nombre}</h3>
             </div>
-            <p>{puesto}</p>
-            <p>E-Mail: {email}</p>
+            <p>{rol}</p>
+            <p>{detalles}</p>
+            <p>E-mail de Contacto: {email}</p>
         </div>
     );
 }

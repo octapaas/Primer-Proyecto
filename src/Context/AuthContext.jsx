@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react"
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "firebase/auth"
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db, auth } from "../firestore/config";
+import { useNavigate } from "react-router-dom";
 
 export const AuthContext = createContext();
 
@@ -20,6 +21,7 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     const login = (email, password) => {
         return signInWithEmailAndPassword(
@@ -44,8 +46,9 @@ export const AuthProvider = ({ children }) => {
 
     };
 
-    const logout = () => {
-        return signOut(auth);
+    const logout = async () => {
+        navigate("/");
+        await signOut(auth);
     };
 
     useEffect(() => {

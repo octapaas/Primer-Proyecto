@@ -1,33 +1,29 @@
 import { useState, useEffect } from "react";
 import EquipoList from "../EquipoList/EquipoList";
+import { readSocios } from "../../../services/sociosServices";
 
 function EquipoContainer() {
-    const [equipo, setEquipo] = useState([]);
+    const [socios, setSocios] = useState([]);
 
     const [error, setError] = useState(null);
 
     const [cargando, setCargando] = useState(true);
     
     useEffect(() => {
-        fetch('/data/equipo.json')
-            .then((respuesta) => {
-                if (!respuesta.ok) {
-                    throw new Error('No se pudo cargar la información de los productos');
-                }
-                return respuesta.json();
-            })
+        readSocios()
             .then((datos) => {
-                setEquipo(datos);
+                setSocios(datos);
             })
-            .catch((error) => {
-                setError(error.message);
+            .catch((err) => {
+                setError(err.message);
             })
             .finally(() => {
                 setCargando(false);
             });
     }, []);
+
     if (cargando) {
-        return <p>Cargando equipo, por favor espere...</p>;
+        return <p>Cargando socios, por favor espere...</p>;
     }
     if (error) {
         return <p>Error: {error}</p>;
@@ -35,7 +31,7 @@ function EquipoContainer() {
 
     return (
         <>
-        <EquipoList equipo={equipo} mensaje={"Nuestros Socios"}/>
+        <EquipoList equipo={socios} mensaje={"Nuestros Socios"}/>
         </>     
     )
 }
