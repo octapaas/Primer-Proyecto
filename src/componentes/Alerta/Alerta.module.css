@@ -15,11 +15,11 @@
 }
 
 .exito {
-    background-color: rgba(6, 182, 212, 0.14);
-    color: #cffafe;
-    border: 1px solid rgba(6, 182, 212, 0.5);
-    border-left: 4px solid var(--acento-cian, #06b6d4);
-    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.12);
+    background-color: rgba(252, 238, 10, 0.12);
+    color: #fef08a;
+    border: 1px solid rgba(252, 238, 10, 0.45);
+    border-left: 4px solid var(--acento-violeta);
+    box-shadow: 0 4px 15px rgba(252, 238, 10, 0.1);
 }
 
 .error {

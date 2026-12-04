@@ -64,8 +64,8 @@ const Cart = () => {
                             <strong>${ordenCompletada.total}</strong>
                         </div>
                     </div>
-                    <Link to="/tienda">
-                        <button type="button" className={styles.btnPrincipal}>Volver a la tienda</button>
+                    <Link to="/tienda" className={styles.btnPrincipal}>
+                        Volver a la tienda
                     </Link>
                 </div>
             </section>

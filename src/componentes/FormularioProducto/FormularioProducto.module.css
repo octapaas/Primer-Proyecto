@@ -1,6 +1,6 @@
 .formulario {
     background-color: var(--bg-superficie, #141824);
-    border: 1px solid rgba(124, 58, 237, 0.35);
+    border: 1px solid rgba(250, 204, 21, 0.35);
     border-radius: 12px;
     padding: 1.5rem;
     display: flex;
@@ -75,9 +75,9 @@
 }
 
 .fileInput::file-selector-button {
-    background-color: rgba(124, 58, 237, 0.2);
+    background-color: rgba(250, 204, 21, 0.2);
     color: #f8fafc;
-    border: 1px solid rgba(124, 58, 237, 0.5);
+    border: 1px solid rgba(250, 204, 21, 0.5);
     padding: 0.45rem 0.85rem;
     border-radius: 6px;
     margin-right: 0.75rem;

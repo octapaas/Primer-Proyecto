@@ -12,8 +12,13 @@ function Header() {
         <header className={styles.header}>
             <div className={styles.contenedor}>
                 <Link to="/" className={styles.marca}>
-                    <h1>Digital <span className={styles.acentoMarca}>Fun</span></h1>
-                    <p>Tienda de productos digitales</p>
+                    <div className={styles.logoBadge}>🎮</div>
+                    <div className={styles.marcaTextos}>
+                        <h1>
+                            Digital <span className={styles.acentoMarca}>Fun</span>
+                        </h1>
+                        <p>Tienda de juegos digitales</p>
+                    </div>
                 </Link>
 
                 <nav className={styles.nav}>

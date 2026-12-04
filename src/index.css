@@ -1,14 +1,13 @@
 :root {
-  --bg-principal: #0b0d13;      /* Fondo negro azulado profundo tipo Bonoxs */
-  --bg-superficie: #141824;     /* Fondo de tarjetas, Header y Footer */
-  --bg-input: #1d2233;          /* Fondo de inputs y botones secundarios */
-  --borde-sutil: #272e45;       /* Bordes suaves */
-  --acento-violeta: #7c3aed;    /* Violeta principal marca Bonoxs */
-  --acento-hover: #6d28d9;      /* Violeta intenso para hover */
-  --acento-cian: #06b6d4;       /* Cian eléctrico para precios y etiquetas */
-  --texto-principal: #f8fafc;   /* Blanco limpio */
-  --texto-secundario: #94a3b8;  
-
+ --bg-principal: #09090b;   
+  --bg-superficie: #131418;   
+  --bg-input: #1c1e24;         
+  --borde-sutil: #272a34;     
+  --acento-violeta: #fcee0a;    
+  --acento-hover: #e5d700;     
+  --acento-cian: #ffffff;       
+  --texto-principal: #f8fafc;   
+  --texto-secundario: #9ca3af; 
   --sans: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
   font-family: var(--sans);
@@ -64,6 +63,15 @@ body {
   }
 }
 
+button[type="submit"],
+a[class*="btnHeroPrimario"],
+a[class*="btnPrincipal"],
+a[class*="botonLogin"],
+a[class*="btnTienda"],
+button[class*="agregar"] {
+  color: #09090b;
+}
+
 h1,
 h2 {
   font-family: var(--heading);
@@ -75,20 +83,24 @@ h1 {
   font-size: 56px;
   letter-spacing: -1.68px;
   margin: 32px 0;
+
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+
   @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
