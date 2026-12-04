@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Link } from 'react-router-dom';
+import { useCart } from '../../../Context/CartContext';
 import styles from './ItemDescripcion.module.css';
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../../firestore/config";
@@ -8,6 +9,8 @@ import { db } from "../../../firestore/config";
 function ItemDescripcion() {
 
     const { id } = useParams();
+
+    const { addToCart } = useCart();
 
     const [productos, setProductos] = useState([]);
 
@@ -57,6 +60,7 @@ function ItemDescripcion() {
 
     const agregarAlCarrito = () => {
         if (cantidad > 1) {
+            addToCart(productoID, cantidad);
             alert(`Agregaste ${cantidad} unidades de ${productoID.nombre} al carrito`)
         } else if (cantidad == 1) {
             alert(`Agregaste ${cantidad} unidad de ${productoID.nombre} al carrito`)
@@ -91,7 +95,7 @@ function ItemDescripcion() {
             <span className={styles.favorito} onClick={marcarComoFavorito}
             > {esFavorito ? '⭐' : '☆'}
             </span>
-            <h3>{productoID.descripcion}</h3>
+            <h3>{productoID.detalles}</h3>
             <p>Precio: ${productoID.precio}</p>
             <p>Stock: {productoID.stock}</p>
             <div className={styles.contador}>

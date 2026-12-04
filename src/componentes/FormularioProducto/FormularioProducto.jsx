@@ -64,6 +64,7 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
             <div>
                 <label htmlFor="imagen">Imagen del producto:</label>
                 <input
+                    key={datosForm.imagen || "vacio"}
                     id="imagen"
                     type="file"
                     accept="image/*"
@@ -86,11 +87,11 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
 
 
             <div>
-                <label htmlFor="descripcion">Descripción:</label>
+                <label htmlFor="detalles">Detalles técnicos:</label>
                 <textarea
-                    id="descripcion"
-                    name="descripcion"
-                    value={datosForm.descripcion}
+                    id="detalles"
+                    name="detalles"
+                    value={datosForm.detalles}
                     onChange={manejarCambio}
                 />
             </div>

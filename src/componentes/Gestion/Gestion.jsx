@@ -11,7 +11,7 @@ const estadoInicialForm = {
     precio: "",
     stock: "",
     imagen: "",
-    descripcion: "",
+    detalles: "",
     destacado: false,
 };
 
@@ -52,7 +52,7 @@ function Gestion() {
                 precio: String(productoAEditar.precio ?? ""),
                 stock: String(productoAEditar.stock ?? ""),
                 imagen: productoAEditar.imagen ?? "",
-                descripcion: productoAEditar.descripcion ?? "",
+                detalles: productoAEditar.detalles ?? "",
                 destacado: productoAEditar.destacado ?? false
             });
         } else {
@@ -119,7 +119,7 @@ function Gestion() {
             precio: Number(datosForm.precio),
             stock: Number(datosForm.stock),
             imagen: datosForm.imagen.trim(),
-            descripcion: datosForm.descripcion.trim(),
+            detalles: datosForm.detalles.trim(),
             destacado: datosForm.destacado
         };
 

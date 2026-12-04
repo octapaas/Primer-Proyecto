@@ -11,7 +11,7 @@ function ListadoProductos({ productos, onEditar, onEliminar }) {
             {productos.map((producto) => (
                 <li key={producto.id} className={styles.item}>
                     <span>{producto.nombre}</span>
-                    <span>{producto.descripcion}</span>
+                    <span>{producto.detalles}</span>
                     <span>${producto.precio}</span>
                     <span>Stock: {producto.stock}</span>
                     <button

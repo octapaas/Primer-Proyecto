@@ -5,6 +5,7 @@ import './App.css'
 import EquipoContainer from './componentes/Equipo/EquipoContainer/EquipoContainer'
 import FormularioContainer from './componentes/FormularioContainer/FormularioContainer'
 import { Route, Routes } from 'react-router-dom'
+import Inicio from './componentes/Inicio/Inicio'
 import ItemDescripcion from './componentes/Productos/ItemDescripcion/ItemDescripcion'
 import Cart from './componentes/Cart/Cart'
 import Gestion from './componentes/Gestion/Gestion'
@@ -20,8 +21,8 @@ function App() {
     <>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<ItemListContainer />} />
-
+          <Route path="/" element={<Inicio />} />
+          
           <Route path="/tienda" element={<ItemListContainer />} />
 
           <Route path="/contacto" element={<EquipoContainer />} />
