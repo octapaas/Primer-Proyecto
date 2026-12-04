@@ -489,41 +489,38 @@
     margin: 0;
 }
 
-@media (min-width: 769px) {
-    .pageWrapper {
-        padding: 2rem 2rem 4rem 2rem;
+@media (max-width: 768px) {
+    .carruselWrapper {
+        flex-direction: column;
+        gap: 12px;
     }
 
-    .heroBanner {
-        padding: 3rem 2.5rem;
+    .flecha {
+        width: 100%;
+        padding: 12px;
     }
 
-    .heroTitulo {
-        font-size: 2.35rem;
+    .bentoGrid {
+        flex-direction: column;
+        width: 100%;
     }
 
-    .beneficiosSection {
-        flex-direction: row;
+    .cardGrande {
+        width: 100%;
+        flex: none;
+    }
+
+    .columnaDerecha {
+        flex-direction: column;
+        width: 100%;
+        flex: none;
+    }
+
+    .cardChica {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 100%;
     }
 }
 
-@media (min-width: 769px) {
-    .pageWrapper {
-        padding: 2rem 2rem 4rem 2rem;
-    }
-
-    .heroBanner {
-        flex-direction: row;
-        align-items: center;
-        padding: 3rem 2.5rem;
-    }
-
-    .heroTitulo {
-        font-size: 2.35rem;
-    }
-
-    .beneficiosSection {
-        flex-direction: row;
-    }
-}
 
