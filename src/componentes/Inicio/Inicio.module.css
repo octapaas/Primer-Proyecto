@@ -2,28 +2,38 @@
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 20px;
+    box-sizing: border-box;
 }
 
 .encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+}
+
+.encabezado h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #ffffff;
 }
 
 .verTodo {
     color: #ff6600;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
 }
 
 .verTodo:hover {
+    color: #ff8533;
     text-decoration: underline;
 }
 
 .carruselWrapper {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 12px;
 }
 
@@ -31,11 +41,14 @@
     background-color: #1e2228;
     color: #ffffff;
     border: 1px solid #2f3640;
-    border-radius: 6px;
-    padding: 14px 10px;
+    border-radius: 8px;
+    padding: 0 12px;
     cursor: pointer;
     font-size: 1.1rem;
     transition: background-color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .flecha:hover {
@@ -47,143 +60,140 @@
     display: flex;
     gap: 16px;
     flex: 1;
+    min-width: 0;
 }
 
 .cardGrande {
+    position: relative;
     flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
     display: flex;
-    flex-direction: column;
     background-color: #1e2228;
     border: 1px solid #2f3640;
     border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
     color: #ffffff;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .cardGrande:hover {
     transform: translateY(-3px);
     border-color: #ff6600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 .cardGrande img {
     width: 100%;
-    height: 290px;
+    height: 100%;
+    aspect-ratio: 16 / 11;
     object-fit: cover;
+    object-position: center top;
+    display: block;
 }
 
 .infoGrande {
-    padding: 16px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 36px 18px 16px 18px;
+    background: linear-gradient(to top, rgba(14, 17, 22, 0.95) 0%, rgba(14, 17, 22, 0.7) 55%, transparent 100%);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
+    gap: 6px;
 }
 
 .badge {
     background-color: #ff6600;
     color: #ffffff;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: bold;
-    padding: 3px 8px;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
     border-radius: 4px;
     width: fit-content;
-    margin-bottom: 8px;
 }
 
 .infoGrande h3 {
-    margin: 0 0 10px 0;
+    margin: 0;
     font-size: 1.35rem;
+    line-height: 1.3;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .precio {
     margin: 0;
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     font-weight: bold;
     color: #ff6600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .columnaDerecha {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
 }
 
 .cardChica {
-    width: calc(50% - 8px);
+    position: relative;
+    flex: 0 0 calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    box-sizing: border-box;
     display: flex;
-    flex-direction: column;
     background-color: #1e2228;
     border: 1px solid #2f3640;
     border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
     color: #ffffff;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .cardChica:hover {
     transform: translateY(-3px);
     border-color: #ff6600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 .cardChica img {
     width: 100%;
-    height: 115px;
+    aspect-ratio: 16 / 11;
     object-fit: cover;
+    object-position: center top;
+    display: block;
 }
 
 .infoChica {
-    padding: 10px 12px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 12px 10px 12px;
+    background: linear-gradient(to top, rgba(14, 17, 22, 0.95) 0%, rgba(14, 17, 22, 0.72) 60%, transparent 100%);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
+    gap: 4px;
 }
 
 .infoChica h4 {
-    margin: 0 0 6px 0;
-    font-size: 0.95rem;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.25;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .precioChico {
     font-weight: bold;
     color: #ff6600;
     font-size: 1rem;
-}
-
-.indicadores {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.punto {
-    width: 28px;
-    height: 5px;
-    border: none;
-    border-radius: 3px;
-    background-color: #2f3640;
-    cursor: pointer;
-}
-
-.puntoActivo {
-    background-color: #ff6600;
-}
-
-@media (max-width: 768px) {
-    .bentoGrid {
-        flex-direction: column;
-    }
-
-    .cardGrande img {
-        height: 200px;
-    }
-
-    .cardChica {
-        width: 100%;
-    }
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }

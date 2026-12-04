@@ -1,0 +1,47 @@
+.tiendaWrapper {
+    width: 100%;
+    flex: 1;
+}
+
+.estadoContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    padding: 2rem;
+    text-align: center;
+    gap: 1rem;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid rgba(124, 58, 237, 0.2);
+    border-top-color: var(--acento-cian, #06b6d4);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.textoCargando {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.textoError {
+    background-color: var(--bg-superficie, #141824);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin: 0;
+}

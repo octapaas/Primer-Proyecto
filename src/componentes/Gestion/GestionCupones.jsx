@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { readCupones, crearCupon, eliminarCupon } from "../../services/cuponesServices";
 import Alerta from "../Alerta/Alerta";
+import styles from "./GestionCupones.module.css";
 
 function GestionCupones() {
     const [cupones, setCupones] = useState([]);
@@ -12,6 +13,8 @@ function GestionCupones() {
     const [cargando, setCargando] = useState(true);
 
     const [aviso, setAviso] = useState(null);
+
+    const [confirmarId, setConfirmarId] = useState(null);
 
     const mostrarAviso = (texto, tipo = "exito") => {
         setAviso({ texto, tipo });
@@ -62,12 +65,10 @@ function GestionCupones() {
     };
 
     const manejarEliminarCupon = async (id) => {
-        const confirmar = window.confirm("¿Desea eliminar este cupón?");
-        if (!confirmar) return;
-
         try {
             await eliminarCupon(id);
             setCupones((prev) => prev.filter((cupon) => cupon.id !== id));
+            setConfirmarId(null);
             mostrarAviso("Cupón eliminado correctamente.", "exito");
         } catch (error) {
             console.error(error);
@@ -80,58 +81,79 @@ function GestionCupones() {
     }
 
     return (
-        <div>
-            <h2>Gestión de Cupones</h2>
+        <section className={styles.container}>
+            <h1 className={styles.tituloPrincipal}>Gestión de Cupones</h1>
             <Alerta aviso={aviso} />
+            <div className={styles.panelLayout}>
+                <div className={styles.columnaForm}>
+                    <form onSubmit={manejarCrearCupon} className={styles.formulario}>
+                        <h3 className={styles.tituloForm}>Crear nuevo cupón</h3>
+                        <div className={styles.campo}>
+                            <label htmlFor="codigoCupon" className={styles.label}>Código del cupón:</label>
+                            <input
+                                id="codigoCupon"
+                                type="text"
+                                placeholder="Ej: VERANO26"
+                                value={codigoCupon}
+                                onChange={(e) => setCodigoCupon(e.target.value)}
+                                className={`${styles.input} ${styles.inputCodigo}`}
+                                required
+                            />
+                        </div>
 
-            <form onSubmit={manejarCrearCupon}>
-                <div>
-                    <label htmlFor="codigoCupon">Código del cupón:</label>
-                    <input
-                        id="codigoCupon"
-                        type="text"
-                        placeholder="Ej: VERANO20"
-                        value={codigoCupon}
-                        onChange={(e) => setCodigoCupon(e.target.value)}
-                        required
-                    />
+                        <div className={styles.campo}>
+                            <label htmlFor="porcentajeCupon" className={styles.label}>Porcentaje de descuento (%):</label>
+                            <input
+                                id="porcentajeCupon"
+                                type="number"
+                                min="1"
+                                max="100"
+                                placeholder="Ej: 20"
+                                value={porcentajeCupon}
+                                onChange={(e) => setPorcentajeCupon(e.target.value)}
+                                className={styles.input}
+                                required
+                            />
+                        </div>
+
+                        <button type="submit" className={styles.btnGuardar}>Guardar cupón</button>
+                    </form>
                 </div>
 
-                <div>
-                    <label htmlFor="porcentajeCupon">Porcentaje de descuento (%):</label>
-                    <input
-                        id="porcentajeCupon"
-                        type="number"
-                        min="1"
-                        max="100"
-                        placeholder="Ej: 20"
-                        value={porcentajeCupon}
-                        onChange={(e) => setPorcentajeCupon(e.target.value)}
-                        required
-                    />
+                <div className={styles.columnaLista}>
+                    <h2 className={styles.subtituloLista}>Cupones activos ({cupones.length})</h2>
+                    {cupones.length === 0 ? (
+                        <p className={styles.vacio}>No hay cupones cargados.</p>
+                    ) : (
+                        <ul className={styles.lista}>
+                            {cupones.map((cupon) => (
+                                <li key={cupon.id} className={styles.item}>
+                                    <div className={styles.cuponInfo}>
+                                        <span className={styles.codigoBadge}>{cupon.codigo}</span>
+                                        <span className={styles.descuentoBadge}>{cupon.porcentaje}% OFF</span>
+                                    </div>
+                                    {confirmarId === cupon.id ? (
+                                        <div className={styles.confirmacionBox}>
+                                            <span className={styles.confirmacionTexto}>¿Eliminar?</span>
+                                            <button type="button" onClick={() => manejarEliminarCupon(cupon.id)} className={styles.btnConfirmarSi}>
+                                                Sí
+                                            </button>
+                                            <button type="button" onClick={() => setConfirmarId(null)} className={styles.btnConfirmarNo}>
+                                                No
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <button type="button" onClick={() => setConfirmarId(cupon.id)} className={styles.btnEliminar}                                       >
+                                            Eliminar
+                                        </button>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
-
-                <button type="submit">Guardar cupón</button>
-            </form>
-
-            <hr />
-
-            <h3>Cupones activos</h3>
-            {cupones.length === 0 ? (
-                <p>No hay cupones cargados.</p>
-            ) : (
-                <ul>
-                    {cupones.map((cupon) => (
-                        <li key={cupon.id}>
-                            <strong>{cupon.codigo}</strong> — {cupon.porcentaje}% OFF{" "}
-                            <button type="button" onClick={() => manejarEliminarCupon(cupon.id)}>
-                                Eliminar
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            )}
-        </div>
+            </div>
+        </section>
     );
 }
 

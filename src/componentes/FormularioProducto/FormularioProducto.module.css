@@ -1,42 +1,183 @@
 .formulario {
-    color: white;
+    background-color: var(--bg-superficie, #141824);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 12px;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 25px;
-    max-width: 400px;
-    margin: 20px auto;
-}
-
-.formulario div {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: 15px;
-    gap: 6px;
-    text-align: left;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.formulario label {
-    width: 180px;
-}
-
-.formulario input {
-    flex: 1; 
-    max-width: 300px;
-}
-
-.formulario button {
-    color: black;
-    background-color: yellow;
+    gap: 1rem;
     width: 100%;
-    max-width: 160px;
-    margin: 10px auto 0 auto;
-    padding: 10px 15px;
-    font-weight: bold;
-    border: none;
-    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.tituloForm {
+    color: #f8fafc;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.filaDoble {
+    display: flex;
+    gap: 0.85rem;
+}
+
+.filaDoble .campo {
+    flex: 1;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.label {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.input,
+.textarea {
+    background-color: var(--bg-principal, #0b0d13);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    color: #f8fafc;
+    font-size: 0.92rem;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: var(--acento-cian, #06b6d4);
+}
+
+.input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.textarea {
+    resize: vertical;
+}
+
+.fileInput {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.fileInput::file-selector-button {
+    background-color: rgba(124, 58, 237, 0.2);
+    color: #f8fafc;
+    border: 1px solid rgba(124, 58, 237, 0.5);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    margin-right: 0.75rem;
     cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.fileInput::file-selector-button:hover {
+    background-color: var(--acento-violeta, #7c3aed);
+}
+
+.subiendoTexto {
+    color: var(--acento-cian, #06b6d4);
+    font-size: 0.82rem;
+    margin: 0.25rem 0 0 0;
+}
+
+.previewBox {
+    margin-top: 0.5rem;
+    background-color: var(--bg-principal, #0b0d13);
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-block;
+    width: fit-content;
+}
+
+.previewImg {
+    width: 140px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.checkboxRow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+}
+
+.checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acento-violeta, #7c3aed);
+    cursor: pointer;
+}
+
+.checkboxLabel {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botonesForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+}
+
+.btnGuardar {
+    background-color: var(--acento-violeta, #7c3aed);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.btnGuardar:hover:not(:disabled) {
+    background-color: #6d28d9;
+}
+
+.btnGuardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btnCancelar {
+    background-color: transparent;
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btnCancelar:hover {
+    border-color: #f87171;
+    color: #f87171;
 }

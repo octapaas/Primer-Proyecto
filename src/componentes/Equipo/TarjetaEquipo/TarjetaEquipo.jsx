@@ -1,17 +1,23 @@
-
+import styles from './TarjetaEquipo.module.css';
 
 function TarjetaEquipo({ id, nombre, detalles, rol, logo, email }) {
-
     return (
-        <div>
-            <div>
-                <img src={logo} alt={nombre} style={{ width: '100px', height: '100px', objectFit: 'cover' }}/>
-                <h3>{nombre}</h3>
+        <article className={styles.card}>
+            <div className={styles.headerCard}>
+                <img src={logo} alt={nombre} className={styles.logo} />
+                <div className={styles.titulos}>
+                    <h3 className={styles.nombre}>{nombre}</h3>
+                    <span className={styles.rol}>{rol}</span>
+                </div>
             </div>
-            <p>{rol}</p>
-            <p>{detalles}</p>
-            <p>E-mail de Contacto: {email}</p>
-        </div>
+
+            <p className={styles.detalles}>{detalles}</p>
+
+            <div className={styles.footerCard}>
+                <span className={styles.emailLabel}>E-mail de Contacto:</span>
+                <a href={`mailto:${email}`} className={styles.email}>{email}</a>
+            </div>
+        </article>
     );
 }
 

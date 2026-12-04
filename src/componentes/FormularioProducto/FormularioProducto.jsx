@@ -4,12 +4,12 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
     return (
         <form onSubmit={manejarEnvio} className={styles.formulario}>
 
-            <h3>
+            <h3 className={styles.tituloForm}>
                 {modoEdicion ? "Editar producto" : "Agregar nuevo producto"}
             </h3>
 
-            <div>
-                <label htmlFor="id">ID:</label>
+            <div className={styles.campo}>
+                <label htmlFor="id" className={styles.label}>ID:</label>
                 <input
                     id="id"
                     type="text"
@@ -17,24 +17,26 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
                     value={datosForm.id}
                     onChange={manejarCambio}
                     disabled={modoEdicion}
+                    className={styles.input}
                     required
                 />
             </div>
 
-            <div>
-                <label htmlFor="nombre">Nombre:</label>
+            <div className={styles.campo}>
+                <label htmlFor="nombre" className={styles.label}>Nombre:</label>
                 <input
                     id="nombre"
                     type="text"
                     name="nombre"
                     value={datosForm.nombre}
                     onChange={manejarCambio}
+                    className={styles.input}
                     required
                 />
             </div>
 
-            <div>
-                <label htmlFor="precio">Precio:</label>
+            <div className={styles.campo}>
+                <label htmlFor="precio" className={styles.label}>Precio:</label>
                 <input
                     id="precio"
                     type="number"
@@ -43,12 +45,13 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
                     onChange={manejarCambio}
                     min="0.01"
                     step="0.01"
+                    className={styles.input}
                     required
                 />
             </div>
 
-            <div>
-                <label htmlFor="stock">Stock:</label>
+            <div className={styles.campo}>
+                <label htmlFor="stock" className={styles.label}>Stock:</label>
                 <input
                     id="stock"
                     type="number"
@@ -57,11 +60,12 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
                     onChange={manejarCambio}
                     min="0"
                     step="1"
+                    className={styles.input}
                     required
                 />
             </div>
 
-            <div>
+            <div className={styles.campo}>
                 <label htmlFor="imagen">Imagen del producto:</label>
                 <input
                     key={datosForm.imagen}
@@ -70,55 +74,60 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
                     accept="image/*"
                     onChange={manejarCambioImagen}
                     disabled={subiendoImagen}
+                    className={styles.fileInput}
                 />
 
-                {subiendoImagen && <p>Subiendo imagen, esperá un segundo...</p>}
+                {subiendoImagen && <p className={styles.subiendoTexto}>Subiendo imagen. Por favor, esperá un segundo...</p>}
 
                 {datosForm.imagen && (
-                    <div>
+                    <div className={styles.previewBox}>
                         <img
                             src={datosForm.imagen}
                             alt="Vista previa"
-                            style={{ width: "100px", marginTop: "8px" }}
+                            className={styles.previewImg}
                         />
                     </div>
                 )}
             </div>
 
 
-            <div>
-                <label htmlFor="detalles">Detalles técnicos:</label>
+            <div className={styles.campo}>
+                <label htmlFor="detalles" className={styles.label}>Detalles técnicos:</label>
                 <textarea
                     id="detalles"
                     name="detalles"
                     value={datosForm.detalles}
                     onChange={manejarCambio}
+                    className={styles.textarea}
+                    rows="3"
                 />
             </div>
 
-            <div>
-                <label htmlFor="destacado">Producto destacado:</label>
+            <div className={styles.checkboxRow}>
                 <input
                     id="destacado"
                     type="checkbox"
                     name="destacado"
                     checked={datosForm.destacado}
                     onChange={manejarCambio}
+                    className={styles.checkbox}
                 />
+                <label htmlFor="destacado" className={styles.checkboxLabel}>Producto destacado:</label>
             </div>
 
-            <button type="submit" disabled={subiendoImagen}>
-                {subiendoImagen
-                    ? "Subiendo imagen..."
-                    : modoEdicion ? "Actualizar producto" : "Guardar producto"}
-            </button>
-
-            {modoEdicion && (
-                <button type="button" onClick={onCancelar}>
-                    Cancelar edición
+            <div className={styles.botonesForm}>
+                <button type="submit" disabled={subiendoImagen} className={styles.btnGuardar}>
+                    {subiendoImagen
+                        ? "Subiendo imagen..."
+                        : modoEdicion ? "Actualizar producto" : "Guardar producto"}
                 </button>
-            )}
 
+                {modoEdicion && (
+                    <button type="button" onClick={onCancelar} className={styles.btnCancelar}>
+                        Cancelar edición
+                    </button>
+                )}
+            </div>
         </form>
     );
 }

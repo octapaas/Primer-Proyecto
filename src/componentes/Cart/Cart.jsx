@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { validarCupon } from "../../services/cuponesServices";
 import { crearOrden } from "../../services/ordenesServices";
 import Alerta from "../Alerta/Alerta";
-import styles from '../Productos/Item/Item.module.css';
+import styles from './Cart.module.css';
 
 const Cart = () => {
     const { cart, clearCart, getCartTotal, removeItem, addToCart, decreaseQuantity } = useCart();
@@ -31,39 +31,58 @@ const Cart = () => {
 
     if (ordenCompletada) {
         return (
-            <div className={styles.comprobante}>
-                <h2>¡Gracias por tu compra!</h2>
-                <p>Tu pedido fue procesado correctamente. Código de orden: <strong>{ordenCompletada.id}</strong></p>
+            <section className={styles.pageContainer}>
+                <div className={styles.comprobante}>
+                    <div className={styles.comprobanteHeader}>
+                        <span className={styles.checkBadge}>✓ Compra Exitosa</span>
+                        <h2>¡Gracias por tu compra!</h2>
+                        <p>Tu pedido fue procesado correctamente.</p>
+                        <div className={styles.ordenCodigoBox}>
+                            <span>Código de orden:</span>
+                            <strong>{ordenCompletada.id}</strong>
+                        </div>
+                    </div>
+                    <div className={styles.comprobanteBody}>
+                        <h3>Resumen de tu compra:</h3>
+                        <ul className={styles.listaComprobante}>
+                            {ordenCompletada.items.map((item) => (
+                                <li key={item.id}>
+                                    <span>{item.nombre} <strong>x{item.cantidad}</strong></span>
+                                    <span>${item.precio * item.cantidad}</span>
+                                </li>
+                            ))}
+                        </ul>
 
-                <h3>Resumen de tu compra:</h3>
-                <ul>
-                    {ordenCompletada.items.map((item) => (
-                        <li key={item.id}>
-                            {item.nombre} x {item.cantidad} — ${item.precio * item.cantidad}
-                        </li>
-                    ))}
-                </ul>
+                        {ordenCompletada.cupon && (
+                            <p className={styles.descuentoLinea}>
+                                Cupón aplicado ({ordenCompletada.cupon}): <span>-${ordenCompletada.descuento}</span>
+                            </p>
+                        )}
 
-                {ordenCompletada.cupon && (
-                    <p>Cupón aplicado ({ordenCompletada.cupon}): -${ordenCompletada.descuento}</p>
-                )}
-
-                <h3>Total abonado: ${ordenCompletada.total}</h3>
-
-                <Link to="/tienda">
-                    <button type="button">Volver a la tienda</button>
-                </Link>
-            </div>
+                        <div className={styles.totalComprobante}>
+                            <span>Total abonado:</span>
+                            <strong>${ordenCompletada.total}</strong>
+                        </div>
+                    </div>
+                    <Link to="/tienda">
+                        <button type="button" className={styles.btnPrincipal}>Volver a la tienda</button>
+                    </Link>
+                </div>
+            </section>
         );
     }
 
     if (cart.length === 0) {
         return (
-            <div>
-                <Link to="/tienda">Ir a la tienda</Link>
-                <h1>El carrito está vacío.</h1>
-                <p>Agrega productos para comenzar.</p>
-            </div>
+            <section className={styles.pageContainer}>
+                <div className={styles.carritoVacio}>
+                    <h1>El carrito está vacío</h1>
+                    <p>Todavía no agregaste ningún juego. Explorá el catálogo para empezar.</p>
+                    <Link to="/tienda" className={styles.btnPrincipal}>
+                        Ir a la tienda
+                    </Link>
+                </div>
+            </section>
         );
     }
 
@@ -93,7 +112,9 @@ const Cart = () => {
     };
 
     const subtotal = getCartTotal();
+
     const montoDescuento = cuponAplicado ? (subtotal * cuponAplicado.porcentaje) / 100 : 0;
+
     const totalFinal = subtotal - montoDescuento;
 
     const handleVaciarCarrito = () => {
@@ -139,61 +160,109 @@ const Cart = () => {
     };
 
     return (
-        <div>
-            <h1>Carrito de Compras</h1>
-            {cart.map(item => (
-                <div key={item.id} className="cart-item">
-                    <img src={item.imagen} alt={item.nombre} className={styles.cardImage} />
-                    <h4>{item.nombre}</h4>
-                    <div>
-                        <button onClick={() => decreaseQuantity(item.id)}>-</button>
-                        <span> Cantidad: {item.quantity} </span>
+        <section className={styles.pageContainer}>
+            <h1 className={styles.tituloPagina}>Carrito de Compras</h1>
+
+            <div className={styles.cartLayout}>
+                <div className={styles.itemsLista}>
+                    {cart.map(item => (
+                        <article key={item.id} className={styles.cartItem}>
+                            <img src={item.imagen} alt={item.nombre} className={styles.itemImage} />
+
+                            <div className={styles.itemInfo}>
+                                <h4 className={styles.itemNombre}>{item.nombre}</h4>
+                                <p className={styles.itemUnitario}>Precio unitario: ${item.precio}</p>
+                            </div>
+
+                            <div className={styles.itemControles}>
+                                <div className={styles.contador}>
+                                    <button type="button" onClick={() => decreaseQuantity(item.id)}>-</button>
+                                    <span>{item.quantity}</span>
+                                    <button type="button" onClick={() => addToCart(item, 1)} disabled={item.quantity >= item.stock}>+</button>
+                                </div>
+
+                                <p className={styles.itemSubtotal}>${item.precio * item.quantity}</p>
+
+                                <button
+                                    type="button"
+                                    onClick={() => removeItem(item.id)}
+                                    className={styles.btnEliminar}
+                                >
+                                    Eliminar
+                                </button>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+
+                <aside className={styles.resumenBox}>
+                    <h2 className={styles.resumenTitulo}>Resumen del pedido</h2>
+
+                    <form onSubmit={manejarAplicarCupon} className={styles.cuponForm}>
+                        <input
+                            type="text"
+                            placeholder="Código de cupón"
+                            value={codigoInput}
+                            onChange={(e) => setCodigoInput(e.target.value)}
+                            className={styles.cuponInput}
+                        />
+                        <button type="submit" className={styles.btnCupon}>
+                            Aplicar
+                        </button>
+                    </form>
+
+                    {cuponAplicado && (
+                        <div className={styles.cuponActivo}>
+                            <p>Cupón: <strong>{cuponAplicado.codigo}</strong> ({cuponAplicado.porcentaje}% OFF)</p>
+                            <button
+                                type="button"
+                                onClick={() => { setCuponAplicado(null); setCodigoInput(""); }}
+                                className={styles.btnQuitarCupon}>Quitar</button>
+                        </div>
+                    )}
+
+                    <Alerta aviso={aviso} />
+
+                    <div className={styles.totalesBox}>
+                        <div className={styles.filaTotal}>
+                            <span>Subtotal</span>
+                            <span>${subtotal}</span>
+                        </div>
+
+                        {cuponAplicado && (
+                            <div className={`${styles.filaTotal} ${styles.filaDescuento}`}>
+                                <span>Descuento ({cuponAplicado.porcentaje}%)</span>
+                                <span>-${montoDescuento}</span>
+                            </div>
+                        )}
+
+                        <div className={styles.filaTotalFinal}>
+                            <span>Total a pagar</span>
+                            <span className={styles.montoFinal}>${totalFinal}</span>
+                        </div>
+                    </div>
+
+                    <div className={styles.accionesCheckout}>
                         <button
-                            onClick={() => addToCart(item, 1)}
-                            disabled={item.quantity >= item.stock}>
-                            +
+                            type="button"
+                            onClick={handleFinalizarCompra}
+                            disabled={procesando}
+                            className={styles.btnPrincipal}>
+                            {procesando ? "Procesando compra..." : "Finalizar Compra"}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleVaciarCarrito}
+                            className={styles.btnSecundario}>
+                            Vaciar Carrito
                         </button>
                     </div>
-                    <p>Precio unitario: ${item.precio}</p>
-                    <p>Subtotal: ${item.precio * item.quantity}</p>
-                    <button onClick={() => removeItem(item.id)}>Eliminar los Artículos</button>
-                </div>
-            ))}
-            <hr />
-            <form onSubmit={manejarAplicarCupon}>
-                <input
-                    type="text"
-                    placeholder="Código de cupón"
-                    value={codigoInput}
-                    onChange={(e) => setCodigoInput(e.target.value)}
-                />
-                <button type="submit">Aplicar cupón</button>
-            </form>
-
-            {cuponAplicado && (
-                <div>
-                    <p>Cupón aplicado: <strong>{cuponAplicado.codigo}</strong> ({cuponAplicado.porcentaje}% OFF)</p>
-                    <button type="button" onClick={() => { setCuponAplicado(null); setCodigoInput(""); }}>
-                        Quitar cupón
-                    </button>
-                </div>
-            )}
-
-            <Alerta aviso={aviso} />
-
-            <p>Subtotal: ${subtotal}</p>
-            {cuponAplicado && (
-                <p>Descuento ({cuponAplicado.porcentaje}%): -${montoDescuento}</p>
-            )}
-
-            <h3>Total a pagar: ${totalFinal}</h3>
-
-            <button type="button" onClick={handleFinalizarCompra} disabled={procesando}>
-                {procesando ? "Procesando compra..." : "Finalizar Compra"}
-            </button>
-            <button onClick={handleVaciarCarrito}>Vaciar Carrito</button>
-        </div>
+                </aside>
+            </div>
+        </section>
     );
 };
 
 export default Cart;
+

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import EquipoList from "../EquipoList/EquipoList";
 import { readSocios } from "../../../services/sociosServices";
+import styles from './EquipoContainer.module.css';
 
 function EquipoContainer() {
     const [socios, setSocios] = useState([]);
@@ -8,7 +9,7 @@ function EquipoContainer() {
     const [error, setError] = useState(null);
 
     const [cargando, setCargando] = useState(true);
-    
+
     useEffect(() => {
         readSocios()
             .then((datos) => {
@@ -23,17 +24,27 @@ function EquipoContainer() {
     }, []);
 
     if (cargando) {
-        return <p>Cargando socios, por favor espere...</p>;
+        return (
+            <div className={styles.estadoContainer}>
+                <div className={styles.spinner}></div>
+                <p className={styles.textoCargando}>Cargando socios, por favor espere...</p>
+            </div>
+        );
     }
     if (error) {
-        return <p>Error: {error}</p>;
+        return (
+            <div className={styles.estadoContainer}>
+                <p className={styles.textoError}>Error: {error}</p>
+            </div>
+        );
     }
 
     return (
-        <>
-        <EquipoList equipo={socios} mensaje={"Nuestros Socios"}/>
-        </>     
-    )
+        <div className={styles.wrapper}>
+            <EquipoList equipo={socios} mensaje={"Nuestros Socios"} />
+        </div>
+    );
+
 }
 
 export default EquipoContainer;

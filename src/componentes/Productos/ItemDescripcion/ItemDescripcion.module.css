@@ -1,68 +1,306 @@
-.card {
-    border: 2px solid yellow;
-    padding-bottom: 20px;
-    width: 50%;
-    margin: auto;
-    margin-bottom: 20px;
+.pageContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem 1rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.card h3,
-.card p {
-    color: white;
+.topBar {
+    margin-bottom: 1.25rem;
+}
+
+.volverLink {
+    color: var(--acento-cian, #06b6d4);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: opacity 0.2s ease;
+}
+
+.volverLink:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.detalleLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.columnaIzquierda {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1.6;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--bg-superficie, #141824);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.75rem;
+    box-sizing: border-box;
+}
+
+.favorito {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background-color: rgba(11, 13, 19, 0.85);
+    border: 1px solid rgba(124, 58, 237, 0.5);
+    color: #f8fafc;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.favorito:hover {
+    border-color: var(--acento-cian, #06b6d4);
+}
+
+.descripcionBox {
+    background-color: var(--bg-superficie, #141824);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.subtitulo {
+    color: #f8fafc;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.85rem 0;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--acento-violeta, #7c3aed);
+}
+
+.detallesTexto {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.panelCompra {
+    background-color: var(--bg-superficie, #141824);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    flex: 1;
+    height: fit-content;
+}
+
+.tituloJuego {
+    color: #f8fafc;
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.precioBloque {
+    background-color: var(--bg-principal, #0b0d13);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.precioLabel {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.precio {
+    color: var(--acento-cian, #06b6d4);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.infoExtra {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.infoExtra p {
+    margin: 0;
+}
+
+.infoExtra strong {
+    color: #f8fafc;
+}
+
+.contadorRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cantidadLabel {
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 .contador {
     display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 10px 0;
+    align-items: center;
+    background-color: var(--bg-principal, #0b0d13);
+    border: 1px solid rgba(124, 58, 237, 0.45);
+    border-radius: 8px;
+    padding: 0.25rem;
+    gap: 0.75rem;
 }
 
 .contador button {
-    background-color: yellow;
-    color: black;
+    background-color: transparent;
     border: none;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 5px;
+    color: #f8fafc;
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-.contador button:active {
-  transform: scale(0.95);    
+.contador button:hover:not(:disabled) {
+    background-color: rgba(124, 58, 237, 0.3);
 }
 
-.cardTitle {
+.contador button:disabled {
+    color: #475569;
+    cursor: not-allowed;
+}
+
+.contador p {
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0;
+    min-width: 20px;
+    text-align: center;
+}
+
+.agregar {
+    background-color: var(--acento-violeta, #7c3aed);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.agregar:hover {
+    background-color: #6d28d9;
+}
+
+.volverBtn {
+    display: block;
+    text-align: center;
+    background-color: transparent;
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.volverBtn:hover {
+    border-color: var(--acento-cian, #06b6d4);
+    color: #ffffff;
+}
+
+.estadoContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    text-align: center;
+    min-height: 50vh;
+    gap: 1rem;
+    padding: 2rem;
 }
 
-.cardImage {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid rgba(124, 58, 237, 0.2);
+    border-top-color: var(--acento-cian, #06b6d4);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
 }
 
-.favorito {
-    color: white;
-    font-size: 24px;
-    cursor: pointer;
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-.agregar {
-    background-color: yellow;
-    color: black;
-    border: none;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
+.textoCargando {
+    color: #cbd5e1;
+    margin: 0;
 }
 
-.agregar button:active {
-  transform: scale(0.95);    
+.textoError {
+    color: #f87171;
+    background-color: var(--bg-superficie, #141824);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    margin: 0;
+}
+
+@media (min-width: 900px) {
+    .pageContainer {
+        padding: 2rem 2rem 4rem 2rem;
+    }
+
+    .detalleLayout {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .panelCompra {
+        padding: 1.75rem;
+    }
+
+    .tituloJuego {
+        font-size: 1.85rem;
+    }
 }

@@ -3,6 +3,7 @@ import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext";
 import Alerta from "../Alerta/Alerta";
+import styles from "./Login.module.css";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -46,37 +47,54 @@ function Login() {
     };
 
     return (
-        <>
-            <Alerta aviso={aviso} />
-            <h2>Iniciar sesión</h2>
-            <form onSubmit={handleLogin}>
-                <input
-                    type="email"
-                    placeholder="Correo electrónico"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+        <section className={styles.pageContainer}>
+            <div className={styles.authCard}>
+                <h2 className={styles.titulo}>Iniciar sesión</h2>
+                <p className={styles.subtitulo}>Ingresá a tu cuenta para gestionar tus pedidos</p>
 
-                <input
-                    type="password"
-                    placeholder="Contraseña"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
+                <Alerta aviso={aviso} />
 
-                <button type="submit">
-                    Iniciar sesión
-                </button>
-            </form>
-            <p>
-                ¿No tenés una cuenta?
-                <Link to="/registro">Registrate aquí</Link>
-            </p>
-        </>
+                <form onSubmit={handleLogin} className={styles.form}>
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="login-email" className={styles.label}>Correo electrónico</label>
+                        <input
+                            id="login-email"
+                            type="email"
+                            placeholder="ejemplo@correo.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className={styles.input}
+                            required
+                        />
+                    </div>
+
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="login-password" className={styles.label}>Contraseña</label>
+                        <input
+                            id="login-password"
+                            type="password"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className={styles.input}
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" className={styles.btnSubmit}>
+                        Iniciar sesión
+                    </button>
+                </form>
+
+                <p className={styles.footerText}>
+                    ¿No tenés una cuenta?{" "}
+                    <Link to="/registro" className={styles.link}>
+                        Registrate aquí
+                    </Link>
+                </p>
+            </div>
+        </section>
     );
-
 }
 
 export default Login;

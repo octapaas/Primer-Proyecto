@@ -210,20 +210,35 @@ function Gestion() {
     const modoEdicion = Boolean(productoAEditar);
 
     if (cargando) {
-        return <p>Cargando productos, por favor espere...</p>;
+        return (
+            <div className={styles.estadoContainer}>
+                <div className={styles.spinner}></div>
+                <p className={styles.textoCargando}>Cargando productos, por favor espere...</p>
+            </div>
+        );
     }
     if (error) {
-        return <p>Error: {error}</p>;
+        return (
+            <div className={styles.estadoContainer}>
+                <p className={styles.textoError}>Error: {error}</p>
+            </div>
+        );
     }
 
     return (
-        <div className={styles.container}>
+        <section className={styles.container}>
+            <h1 className={styles.tituloPrincipal}>Gestión de productos</h1>
             <Alerta aviso={aviso} />
-            <h2>Gestión de productos</h2>
-            <FormularioProducto datosForm={datosForm} manejarCambio={manejarCambio} manejarEnvio={manejarEnvio} manejarCambioImagen={manejarCambioImagen} subiendoImagen={subiendoImagen} modoEdicion={modoEdicion} onCancelar={cancelarEdicion} />
-            <h2>Lista de productos</h2>
-            <ListadoProductos productos={productos} onEditar={manejarEditar} onEliminar={manejarEliminar} />
-        </div>
+            <div className={styles.panelLayout}>
+                <div className={styles.columnaForm}>
+                    <FormularioProducto datosForm={datosForm} manejarCambio={manejarCambio} manejarEnvio={manejarEnvio} manejarCambioImagen={manejarCambioImagen} subiendoImagen={subiendoImagen} modoEdicion={modoEdicion} onCancelar={cancelarEdicion} />
+                </div>
+                <div className={styles.columnaLista}>
+                    <h2 className={styles.subtituloLista}>Lista de productos ({productos.length})</h2>
+                    <ListadoProductos productos={productos} onEditar={manejarEditar} onEliminar={manejarEliminar} />
+                </div>
+            </div>
+        </section>
     );
 
 }

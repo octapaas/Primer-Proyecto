@@ -4,62 +4,55 @@ import { useCart } from '../../Context/CartContext';
 import { useAuth } from '../../Context/AuthContext';
 
 function Header() {
-
     const { getCartQuantity } = useCart();
-
     const totalItems = getCartQuantity();
-
     const { user, logout } = useAuth();
 
     return (
         <header className={styles.header}>
-            <div>
-                <div>
-                    <h1>
-                        Tienda de Productos
-                    </h1>
-                    <p>
-                        Juegos digitales y saldo virtual
-                    </p>
-                </div>
-                <nav>
-                    <Link to="/">
+            <div className={styles.contenedor}>
+                <Link to="/" className={styles.marca}>
+                    <h1>Digital <span className={styles.acentoMarca}>Fun</span></h1>
+                    <p>Tienda de productos digitales</p>
+                </Link>
+
+                <nav className={styles.nav}>
+                    <Link to="/" className={styles.link}>
                         Inicio
                     </Link>
-                    <Link to="/tienda">
+                    <Link to="/tienda" className={styles.link}>
                         Tienda
                     </Link>
-                    <Link to="/contacto">
+                    <Link to="/contacto" className={styles.link}>
                         Contacto
                     </Link>
-                    <Link to="/carrito">
-                        Carrito 🛒 {totalItems > 0 && <span>{totalItems}</span>}
+                    <Link to="/carrito" className={styles.linkCarrito}>
+                        Carrito 🛒 {totalItems > 0 && <span className={styles.badge}>{totalItems}</span>}
                     </Link>
+
                     {user ? (
                         <>
-                            <Link to="/perfil">
+                            <Link to="/perfil" className={styles.link}>
                                 Mi Perfil ({user.email})
                             </Link>
 
-                            <span>¡Hola, {user.email}!</span>
-
                             {user.rol === "admin" && (
                                 <>
-                                    <Link to="/gestion">
+                                    <Link to="/gestion" className={styles.linkAdmin}>
                                         Gestionar productos
                                     </Link>
-                                    <Link to="/admin/cupones">
+                                    <Link to="/admin/cupones" className={styles.linkAdmin}>
                                         Gestionar cupones
                                     </Link>
                                 </>
                             )}
 
-                            <button onClick={logout}>
+                            <button onClick={logout} className={styles.botonSalir}>
                                 Cerrar sesión
                             </button>
                         </>
                     ) : (
-                        <Link to="/login">
+                        <Link to="/login" className={styles.botonLogin}>
                             Iniciar sesión
                         </Link>
                     )}
@@ -68,4 +61,5 @@ function Header() {
         </header>
     );
 }
+
 export default Header;

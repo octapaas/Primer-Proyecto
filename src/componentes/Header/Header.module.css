@@ -1,26 +1,160 @@
 .header {
-    background-color: yellow;
-    padding: 10px;
-    text-align: "center";
-    color: white;
+    background-color: var(--bg-superficie);
+    border-bottom: 1px solid var(--borde-sutil);
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.header h1,
-.header p {
-    color: black;
-    font-weight: 500;
-}
-
-.header nav {
+.contenedor {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 14px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 5%;
+    gap: 20px;
 }
 
-.header nav a {
-    color: black;
+.marca {
     text-decoration: none;
-    font-size: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.acentoMarca {
+    color: var(--acento-cian);
+}
+
+.marcaTextos {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.marcaTextos h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto-principal);
+    letter-spacing: -0.3px;
+}
+
+.marcaTextos p {
+    margin: 2px 0 0 0;
+    font-size: 0.8rem;
+    color: var(--acento-cian);
     font-weight: 500;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.link {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: var(--texto-principal);
+}
+
+.linkAdmin {
+    color: #c4b5fd;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(124, 58, 237, 0.15);
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    transition: background-color 0.2s;
+}
+
+.linkAdmin:hover {
+    background-color: rgba(124, 58, 237, 0.3);
+}
+
+.linkCarrito {
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--borde-sutil);
+    transition: border-color 0.2s;
+}
+
+.linkCarrito:hover {
+    border-color: var(--acento-cian);
+}
+
+.badge {
+    background-color: var(--acento-violeta);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.botonLogin {
+    background-color: var(--acento-violeta);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.botonLogin:hover {
+    background-color: var(--acento-hover);
+}
+
+.botonSalir {
+    background-color: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.botonSalir:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .contenedor {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 16px;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: 12px;
+    }
 }
