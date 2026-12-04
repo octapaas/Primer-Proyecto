@@ -2,14 +2,26 @@ import { useState, useEffect } from "react";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../Context/AuthContext";
+import Alerta from "../Alerta/Alerta";
 
 function Login() {
     const [email, setEmail] = useState("");
+
     const [password, setPassword] = useState("");
 
     const auth = getAuth();
+
     const navigate = useNavigate();
+
     const { user } = useAuth();
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => setAviso(null), 3500);
+    };
+
 
     useEffect(() => {
         if (user) {
@@ -29,12 +41,13 @@ function Login() {
             })
             .catch((error) => {
                 console.error("Error en login:", error.code);
-                alert("No se pudo iniciar sesión.");
+                mostrarAviso("No se pudo iniciar sesión.", "error");
             });
     };
 
     return (
         <>
+            <Alerta aviso={aviso} />
             <h2>Iniciar sesión</h2>
             <form onSubmit={handleLogin}>
                 <input

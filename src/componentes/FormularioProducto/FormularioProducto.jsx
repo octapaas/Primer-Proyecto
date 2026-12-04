@@ -64,7 +64,7 @@ function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCam
             <div>
                 <label htmlFor="imagen">Imagen del producto:</label>
                 <input
-                    key={datosForm.imagen || "vacio"}
+                    key={datosForm.imagen}
                     id="imagen"
                     type="file"
                     accept="image/*"

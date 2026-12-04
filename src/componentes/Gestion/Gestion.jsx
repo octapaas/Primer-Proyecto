@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { readProductos, crearProducto, actualizarProducto, eliminarProducto } from "../../services/productosServices";
 import ListadoProductos from "../ListadoProductos/ListadoProductos";
 import FormularioProducto from "../FormularioProducto/FormularioProducto";
+import Alerta from "../Alerta/Alerta";
 import { subirImagen } from "../../services/imagenesServices";
 import styles from "./Gestion.module.css";
 
@@ -27,6 +28,14 @@ function Gestion() {
     const [productoAEditar, setProductoAEditar] = useState(null);
 
     const [subiendoImagen, setSubiendoImagen] = useState(false);
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => setAviso(null), 3500);
+    };
+
 
     useEffect(() => {
         const cargarProductos = async () => {
@@ -72,6 +81,7 @@ function Gestion() {
 
     const manejarEditar = (producto) => {
         setProductoAEditar({ ...producto });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const cancelarEdicion = () => {
@@ -99,11 +109,11 @@ function Gestion() {
                 setProductoAEditar(null);
             }
 
-            alert("Producto eliminado correctamente.");
+            mostrarAviso("Producto eliminado correctamente.", "exito");
 
         } catch (error) {
             console.error(error);
-            alert("No se pudo eliminar el producto.");
+            mostrarAviso("No se pudo eliminar el producto.", "error");
         }
     };
 
@@ -134,7 +144,7 @@ function Gestion() {
             producto.stock < 0
 
         ) {
-            alert("Verifique los datos ingresados.");
+            mostrarAviso("Verifique los datos ingresados.", "error");
             return;
         }
 
@@ -151,27 +161,27 @@ function Gestion() {
 
                 setProductoAEditar(null);
 
-                alert("Producto actualizado correctamente.");
+                mostrarAviso("Producto actualizado correctamente.", "exito");
 
             } else {
 
                 const creado = await crearProducto(producto);
 
                 if (!creado) {
-                    alert("Ya existe un producto con ese ID.");
+                    mostrarAviso("Ya existe un producto con ese ID.", "error");
                     return;
                 }
 
                 setProductos((prev) => [...prev, creado]);
 
-                alert("Producto creado correctamente.");
+                mostrarAviso("Producto creado correctamente.", "exito");
             }
 
             setDatosForm(estadoInicialForm);
 
         } catch (error) {
             console.error(error);
-            alert("No se pudo guardar el producto.");
+            mostrarAviso("No se pudo guardar el producto.", "error");
         }
     };
 
@@ -190,7 +200,7 @@ function Gestion() {
             }));
         } catch (error) {
             console.error(error);
-            alert("Error al subir la imagen. Por favor, intentá nuevamente.");
+            mostrarAviso("Error al subir la imagen. Por favor, intentá nuevamente.", "error");
         } finally {
             setSubiendoImagen(false);
         }
@@ -208,8 +218,8 @@ function Gestion() {
 
     return (
         <div className={styles.container}>
+            <Alerta aviso={aviso} />
             <h2>Gestión de productos</h2>
-            <h2>Agregar nuevo producto</h2>
             <FormularioProducto datosForm={datosForm} manejarCambio={manejarCambio} manejarEnvio={manejarEnvio} manejarCambioImagen={manejarCambioImagen} subiendoImagen={subiendoImagen} modoEdicion={modoEdicion} onCancelar={cancelarEdicion} />
             <h2>Lista de productos</h2>
             <ListadoProductos productos={productos} onEditar={manejarEditar} onEliminar={manejarEliminar} />

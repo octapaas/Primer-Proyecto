@@ -1,13 +1,21 @@
 import { Link } from 'react-router-dom';
 import styles from './Item.module.css';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useCart } from '../../../Context/CartContext';
+import Alerta from '../../Alerta/Alerta';
 
 function Item({ id, nombre, precio, stock, imagen }) {
 
     const [cantidad, setCantidad] = useState(0);
 
     const { addToCart, getCurrentQuantity } = useCart();
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => setAviso(null), 3000);
+    };
 
     const incrementar = () => {
         if (cantidad + getCurrentQuantity(id) < stock) {
@@ -27,14 +35,14 @@ function Item({ id, nombre, precio, stock, imagen }) {
 
         if (cantidad > 1) {
             addToCart({ id, nombre, precio, stock, imagen }, cantidad);
-            alert(`Agregaste ${cantidad} unidades de ${nombre} al carrito`)
+            mostrarAviso(`Agregaste ${cantidad} unidades de ${nombre} al carrito`, "exito");
             setCantidad(0);
         } else if (cantidad == 1) {
             addToCart({ id, nombre, precio, stock, imagen }, cantidad);
-            alert(`Agregaste ${cantidad} unidad de ${nombre} al carrito`)
+            mostrarAviso(`Agregaste ${cantidad} unidad de ${nombre} al carrito`, "exito");
             setCantidad(0);
         } else {
-            alert(`No hay productos en el carrito. Por favor, seleccione la cantidad que desea agregar`)
+            mostrarAviso(`No hay productos en el carrito. Por favor, seleccione la cantidad que desea agregar`, "error");
         }
 
     }
@@ -64,6 +72,7 @@ function Item({ id, nombre, precio, stock, imagen }) {
             </div>
             <Link to={`/tienda/${id}`}>Descripción</Link>
             <button onClick={handleAddToCart} className={styles.agregar}>Agregar al Carrito</button>
+            <Alerta aviso={aviso} />
             <p>En el carrito: {getCurrentQuantity(id)}</p>
         </div>
 

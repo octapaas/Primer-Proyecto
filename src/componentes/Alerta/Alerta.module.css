@@ -1,0 +1,20 @@
+.alerta {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-weight: 500;
+    white-space: pre-line;
+    border-left: 4px solid;
+}
+
+.exito {
+    background-color: #162e22;
+    color: #4ade80;
+    border-color: #22c55e;
+}
+
+.error {
+    background-color: #361919;
+    color: #f87171;
+    border-color: #ef4444;
+}

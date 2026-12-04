@@ -1,11 +1,23 @@
 import { useEffect, useState } from "react";
 import { readCupones, crearCupon, eliminarCupon } from "../../services/cuponesServices";
+import Alerta from "../Alerta/Alerta";
 
 function GestionCupones() {
     const [cupones, setCupones] = useState([]);
+
     const [codigoCupon, setCodigoCupon] = useState("");
+
     const [porcentajeCupon, setPorcentajeCupon] = useState("");
+
     const [cargando, setCargando] = useState(true);
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => setAviso(null), 3500);
+    };
+
 
     useEffect(() => {
         const cargarCupones = async () => {
@@ -27,7 +39,7 @@ function GestionCupones() {
         const porcentajeNum = Number(porcentajeCupon);
 
         if (!codigoCupon.trim() || porcentajeNum <= 0 || porcentajeNum > 100) {
-            alert("Ingresá un código válido y un porcentaje entre 1 y 100.");
+            mostrarAviso("Ingresá un código válido y un porcentaje entre 1 y 100.", "error");
             return;
         }
 
@@ -35,17 +47,17 @@ function GestionCupones() {
             const creado = await crearCupon(codigoCupon, porcentajeNum);
 
             if (!creado) {
-                alert(`El cupón "${codigoCupon.toUpperCase()}" ya existe.`);
+                mostrarAviso(`El cupón "${codigoCupon.toUpperCase()}" ya existe.`, "error");
                 return;
             }
 
             setCupones((prev) => [...prev, creado]);
-            alert(`¡Cupón "${creado.codigo}" (${creado.porcentaje}% OFF) creado con éxito!`);
+            mostrarAviso(`¡Cupón "${creado.codigo}" (${creado.porcentaje}% OFF) creado con éxito!`, "exito");
             setCodigoCupon("");
             setPorcentajeCupon("");
         } catch (error) {
             console.error(error);
-            alert("Hubo un error al crear el cupón.");
+            mostrarAviso("Hubo un error al crear el cupón.", "error");
         }
     };
 
@@ -56,10 +68,10 @@ function GestionCupones() {
         try {
             await eliminarCupon(id);
             setCupones((prev) => prev.filter((cupon) => cupon.id !== id));
-            alert("Cupón eliminado correctamente.");
+            mostrarAviso("Cupón eliminado correctamente.", "exito");
         } catch (error) {
             console.error(error);
-            alert("No se pudo eliminar el cupón.");
+            mostrarAviso("No se pudo eliminar el cupón.", "error");
         }
     };
 
@@ -70,6 +82,7 @@ function GestionCupones() {
     return (
         <div>
             <h2>Gestión de Cupones</h2>
+            <Alerta aviso={aviso} />
 
             <form onSubmit={manejarCrearCupon}>
                 <div>

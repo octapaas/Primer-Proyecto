@@ -5,18 +5,26 @@ import { useCart } from '../../../Context/CartContext';
 import styles from './ItemDescripcion.module.css';
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../../firestore/config";
+import Alerta from "../../Alerta/Alerta";
 
 function ItemDescripcion() {
 
     const { id } = useParams();
 
-    const { addToCart } = useCart();
+    const { addToCart, getCurrentQuantity } = useCart();
 
     const [productos, setProductos] = useState([]);
 
     const [error, setError] = useState(null);
 
     const [cargando, setCargando] = useState(true);
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => setAviso(null), 3500);
+    };
 
     useEffect(() => {
         const productosDB = collection(db, "productos");
@@ -45,30 +53,30 @@ function ItemDescripcion() {
     const [cantidad, setCantidad] = useState(0);
 
     const incrementar = () => {
-        if (cantidad < productoID.stock) {
+        if (cantidad + getCurrentQuantity(productoID.id) < productoID.stock) {
             setCantidad(cantidad + 1);
         }
-
-    }
+    };
 
     const decrementar = () => {
         if (cantidad > 0) {
             setCantidad(cantidad - 1);
         }
-
-    }
+    };
 
     const agregarAlCarrito = () => {
         if (cantidad > 1) {
             addToCart(productoID, cantidad);
-            alert(`Agregaste ${cantidad} unidades de ${productoID.nombre} al carrito`)
-        } else if (cantidad == 1) {
-            alert(`Agregaste ${cantidad} unidad de ${productoID.nombre} al carrito`)
+            mostrarAviso(`Agregaste ${cantidad} unidades de ${productoID.nombre} al carrito`, "exito");
+            setCantidad(0);
+        } else if (cantidad === 1) {
+            addToCart(productoID, cantidad);
+            mostrarAviso(`Agregaste ${cantidad} unidad de ${productoID.nombre} al carrito`, "exito");
+            setCantidad(0);
         } else {
-            alert(`No hay productos en el carrito. Por favor, seleccione la cantidad que desea agregar`)
+            mostrarAviso("No hay productos en el carrito. Por favor, seleccione la cantidad que desea agregar", "error");
         }
-
-    }
+    };
 
     const marcarComoFavorito = () => {
         setEsFavorito(!esFavorito);
@@ -103,8 +111,10 @@ function ItemDescripcion() {
                 <p>{cantidad}</p>
                 <button onClick={incrementar}>+</button>
             </div>
+            <Alerta aviso={aviso} />
             <Link to={`/tienda`}>Volver a la Tienda</Link>
             <button onClick={agregarAlCarrito} className={styles.agregar}>Agregar al Carrito</button>
+            <p>En el carrito: {getCurrentQuantity(productoID.id)}</p>
         </div>
 
 

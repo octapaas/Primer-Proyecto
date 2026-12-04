@@ -1,12 +1,13 @@
 import { useCart } from "../../Context/CartContext";
 import { useAuth } from "../../Context/AuthContext";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { validarCupon } from "../../services/cuponesServices";
 import { crearOrden } from "../../services/ordenesServices";
+import Alerta from "../Alerta/Alerta";
 import styles from '../Productos/Item/Item.module.css';
 
 const Cart = () => {
-
     const { cart, clearCart, getCartTotal, removeItem, addToCart, decreaseQuantity } = useCart();
 
     const { user } = useAuth();
@@ -17,9 +18,49 @@ const Cart = () => {
 
     const [procesando, setProcesando] = useState(false);
 
+    const [ordenCompletada, setOrdenCompletada] = useState(null);
+
+    const [aviso, setAviso] = useState(null);
+
+    const mostrarAviso = (texto, tipo = "exito") => {
+        setAviso({ texto, tipo });
+        setTimeout(() => {
+            setAviso(null);
+        }, 5000);
+    };
+
+    if (ordenCompletada) {
+        return (
+            <div className={styles.comprobante}>
+                <h2>¡Gracias por tu compra!</h2>
+                <p>Tu pedido fue procesado correctamente. Código de orden: <strong>{ordenCompletada.id}</strong></p>
+
+                <h3>Resumen de tu compra:</h3>
+                <ul>
+                    {ordenCompletada.items.map((item) => (
+                        <li key={item.id}>
+                            {item.nombre} x {item.cantidad} — ${item.precio * item.cantidad}
+                        </li>
+                    ))}
+                </ul>
+
+                {ordenCompletada.cupon && (
+                    <p>Cupón aplicado ({ordenCompletada.cupon}): -${ordenCompletada.descuento}</p>
+                )}
+
+                <h3>Total abonado: ${ordenCompletada.total}</h3>
+
+                <Link to="/tienda">
+                    <button type="button">Volver a la tienda</button>
+                </Link>
+            </div>
+        );
+    }
+
     if (cart.length === 0) {
         return (
             <div>
+                <Link to="/tienda">Ir a la tienda</Link>
                 <h1>El carrito está vacío.</h1>
                 <p>Agrega productos para comenzar.</p>
             </div>
@@ -30,7 +71,7 @@ const Cart = () => {
         e.preventDefault();
 
         if (!codigoInput.trim()) {
-            alert("Ingresá un código de cupón.");
+            mostrarAviso("Ingresá un código de cupón.", "error");
             return;
         }
 
@@ -38,23 +79,21 @@ const Cart = () => {
             const cuponValido = await validarCupon(codigoInput);
 
             if (!cuponValido) {
-                alert("El cupón ingresado no existe o no está activo.");
+                mostrarAviso("El cupón ingresado no existe o no está activo.", "error");
                 setCuponAplicado(null);
                 return;
             }
 
             setCuponAplicado(cuponValido);
-            alert(`¡Cupón "${cuponValido.codigo}" aplicado! Tenés un ${cuponValido.porcentaje}% de descuento.`);
+            mostrarAviso(`¡Cupón "${cuponValido.codigo}" aplicado! Tenés un ${cuponValido.porcentaje}% de descuento.`, "exito");
         } catch (error) {
             console.error(error);
-            alert("Error al validar el cupón.");
+            mostrarAviso("Error al validar el cupón.", "error");
         }
     };
 
     const subtotal = getCartTotal();
-
     const montoDescuento = cuponAplicado ? (subtotal * cuponAplicado.porcentaje) / 100 : 0;
-
     const totalFinal = subtotal - montoDescuento;
 
     const handleVaciarCarrito = () => {
@@ -86,24 +125,25 @@ const Cart = () => {
                 .map((item) => `- ${item.nombre} x ${item.cantidad}`)
                 .join("\n");
 
-
-            alert(`¡Compra realizada con éxito!\n\nCompraste:\n${resumenProductos}\n\nTotal abonado: $${totalFinal}`);
+            setOrdenCompletada({
+                id: ordenId,
+                ...nuevaOrden
+            });
             handleVaciarCarrito();
         } catch (error) {
             console.error("Error al finalizar la compra:", error);
-            alert("Hubo un problema al procesar tu compra. Intentá nuevamente.");
+            mostrarAviso("Hubo un problema al procesar tu compra. Intentá nuevamente.", "error");
         } finally {
             setProcesando(false);
         }
     };
-
 
     return (
         <div>
             <h1>Carrito de Compras</h1>
             {cart.map(item => (
                 <div key={item.id} className="cart-item">
-                    <img src={item.imagen} alt={item.nombre} className={styles.cardImage}></img>
+                    <img src={item.imagen} alt={item.nombre} className={styles.cardImage} />
                     <h4>{item.nombre}</h4>
                     <div>
                         <button onClick={() => decreaseQuantity(item.id)}>-</button>
@@ -138,6 +178,9 @@ const Cart = () => {
                     </button>
                 </div>
             )}
+
+            <Alerta aviso={aviso} />
+
             <p>Subtotal: ${subtotal}</p>
             {cuponAplicado && (
                 <p>Descuento ({cuponAplicado.porcentaje}%): -${montoDescuento}</p>

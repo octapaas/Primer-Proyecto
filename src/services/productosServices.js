@@ -7,7 +7,8 @@ export const readProductos = () => {
     return getDocs(productosDB).then((resp) =>
     (resp.docs.map((doc) => (
         { id: doc.id, ...doc.data() }
-    )))
+    ))
+        .sort((a, b) => Number(a.id) - Number(b.id)))
 
     )
 };
