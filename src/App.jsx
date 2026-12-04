@@ -4,7 +4,7 @@ import Layout from './componentes/Layout/Layout'
 import './App.css'
 import EquipoContainer from './componentes/Equipo/EquipoContainer/EquipoContainer'
 import FormularioContainer from './componentes/FormularioContainer/FormularioContainer'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, Link } from 'react-router-dom'
 import Inicio from './componentes/Inicio/Inicio'
 import ItemDescripcion from './componentes/Productos/ItemDescripcion/ItemDescripcion'
 import Cart from './componentes/Cart/Cart'
@@ -22,7 +22,7 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Inicio />} />
-          
+
           <Route path="/tienda" element={<ItemListContainer />} />
 
           <Route path="/contacto" element={<EquipoContainer />} />
@@ -43,8 +43,19 @@ function App() {
               </ProtectedRoute>
             } />
 
-          <Route path="*" element={<h1>404 - Página no encontrada</h1>} />
-
+          <Route path="*" element={
+            <div className="notFoundContainer">
+              <div className="notFoundCard">
+                <span className="notFoundCodigo">404</span>
+                <h2>Página no encontrada</h2>
+                <p>La ruta a la que intentaste entrar no existe o fue movida.</p>
+                <Link to="/" className="notFoundBoton">
+                  Volver al Inicio
+                </Link>
+              </div>
+            </div>
+          } />
+          
           <Route path="/tienda/:id" element={<ItemDescripcion />} />
 
           <Route path="/carrito" element={<Cart />} />

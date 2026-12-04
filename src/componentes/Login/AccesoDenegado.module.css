@@ -1,0 +1,125 @@
+.pageContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 2rem 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card {
+    background-color: var(--bg-superficie);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-top: 4px solid #f87171;
+    border-radius: 14px;
+    padding: 2.25rem 1.5rem;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.iconoBox {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+}
+
+.tag {
+    background-color: rgba(248, 113, 113, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 6px;
+    letter-spacing: 0.8px;
+}
+
+.titulo {
+    color: var(--texto-principal);
+    font-size: 1.75rem;
+    font-weight: 900;
+    margin: 0.25rem 0 0 0;
+}
+
+.mensaje {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0 0 0.5rem 0;
+}
+
+.acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.btnPrimario,
+.btnPrimario:link,
+.btnPrimario:visited {
+    display: block;
+    text-align: center;
+    text-decoration: none !important;
+    background-color: var(--acento-violeta);
+    color: #09090b !important;
+    border-radius: 8px;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btnPrimario:hover {
+    background-color: var(--acento-hover);
+    transform: translateY(-1px);
+}
+
+.btnSecundario,
+.btnSecundario:link,
+.btnSecundario:visited {
+    display: block;
+    text-align: center;
+    text-decoration: none !important;
+    background-color: var(--bg-input);
+    color: var(--texto-principal) !important;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 8px;
+    padding: 0.8rem 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease;
+}
+
+.btnSecundario:hover {
+    border-color: var(--acento-violeta);
+}
+
+@media (min-width: 640px) {
+    .card {
+        padding: 2.75rem 2.25rem;
+    }
+
+    .acciones {
+        flex-direction: row;
+    }
+
+    .btnPrimario,
+    .btnSecundario {
+        flex: 1;
+    }
+}
