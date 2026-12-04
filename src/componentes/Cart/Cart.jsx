@@ -1,15 +1,21 @@
 import { useCart } from "../../Context/CartContext";
+import { useAuth } from "../../Context/AuthContext";
 import { useState } from "react";
 import { validarCupon } from "../../services/cuponesServices";
+import { crearOrden } from "../../services/ordenesServices";
 import styles from '../Productos/Item/Item.module.css';
 
 const Cart = () => {
 
     const { cart, clearCart, getCartTotal, removeItem, addToCart, decreaseQuantity } = useCart();
 
+    const { user } = useAuth();
+
     const [codigoInput, setCodigoInput] = useState("");
 
     const [cuponAplicado, setCuponAplicado] = useState(null);
+
+    const [procesando, setProcesando] = useState(false);
 
     if (cart.length === 0) {
         return (
@@ -56,6 +62,41 @@ const Cart = () => {
         setCuponAplicado(null);
         setCodigoInput("");
     };
+
+    const handleFinalizarCompra = async () => {
+        setProcesando(true);
+
+        try {
+            const nuevaOrden = {
+                comprador: user ? user.email : "Invitado",
+                items: cart.map((item) => ({
+                    id: item.id,
+                    nombre: item.nombre,
+                    precio: item.precio,
+                    cantidad: item.quantity
+                })),
+                cupon: cuponAplicado ? cuponAplicado.codigo : null,
+                descuento: montoDescuento,
+                total: totalFinal
+            };
+
+            const ordenId = await crearOrden(nuevaOrden);
+
+            const resumenProductos = nuevaOrden.items
+                .map((item) => `- ${item.nombre} x ${item.cantidad}`)
+                .join("\n");
+
+
+            alert(`¡Compra realizada con éxito!\n\nCompraste:\n${resumenProductos}\n\nTotal abonado: $${totalFinal}`);
+            handleVaciarCarrito();
+        } catch (error) {
+            console.error("Error al finalizar la compra:", error);
+            alert("Hubo un problema al procesar tu compra. Intentá nuevamente.");
+        } finally {
+            setProcesando(false);
+        }
+    };
+
 
     return (
         <div>
@@ -104,6 +145,9 @@ const Cart = () => {
 
             <h3>Total a pagar: ${totalFinal}</h3>
 
+            <button type="button" onClick={handleFinalizarCompra} disabled={procesando}>
+                {procesando ? "Procesando compra..." : "Finalizar Compra"}
+            </button>
             <button onClick={handleVaciarCarrito}>Vaciar Carrito</button>
         </div>
     );
